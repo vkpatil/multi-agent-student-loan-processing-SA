@@ -1,0 +1,121 @@
+/*
+ * Print flyers, US Letter (816 x 1056 CSS px), shown at /flyers.
+ * Plain CSS because src/index.css is precompiled: new Tailwind classes have no effect.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@500;600&display=swap");
+
+.flyers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: safe center;
+  gap: 40px;
+  padding: 40px;
+}
+
+.flyer {
+  --flyer-ink: #10223a;
+  --flyer-hero: #9fd0f5;
+  --flyer-accent: #ffdf3d;
+  --flyer-rule: #c3d3e0;
+  --flyer-display: Outfit, Arial, sans-serif;
+
+  width: 816px;
+  height: 1056px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  color: var(--flyer-ink);
+  font: 400 16px/1.5 Inter, Arial, sans-serif;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.flyer p { margin: 0; font-size: 16px; line-height: 1.4; }
+.flyer h1,
+.flyer h2,
+.flyer h3 { margin: 0; font-weight: 600; }
+.flyer h1,
+.flyer-brand,
+.flyer-cta { font-family: var(--flyer-display); font-weight: 600; }
+.flyer-brand { font-size: 28px; line-height: 1.1; }
+.flyer-hero { position: relative; flex: none; padding: 40px 56px; background: var(--flyer-hero); }
+.flyer-body { flex: 1; min-height: 0; }
+
+/* Shared footer */
+.flyer-footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 56px 28px;
+  background: var(--flyer-accent);
+}
+.flyer-footer-row { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+.flyer-cta { font-size: 36px; line-height: 1.1; }
+.flyer-contact { font-size: 17px; font-weight: 600; line-height: 1.5; text-align: right; }
+.flyer .flyer-disclaimer { font-size: 12px; line-height: 1.45; }
+
+/* Flyer 1: More loans, less manual work */
+.flyer-overview .flyer-hero { height: 616px; }
+.flyer-overview h1 { margin-top: 26px; font-size: 92px; line-height: 0.98; letter-spacing: -2px; }
+.flyer-overview .flyer-hero p { position: relative; width: 340px; margin-top: 26px; font-size: 19px; line-height: 1.45; }
+.flyer-documents { position: absolute; left: 470px; top: 258px; overflow: visible; }
+.flyer-overview .flyer-body { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 14px 56px; }
+.flyer-overview h2 { font-family: var(--flyer-display); font-size: 28px; line-height: 1.15; }
+.flyer .flyer-audience { margin-top: -10px; }
+.flyer-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; }
+.flyer-feature { border-top: 3px solid var(--flyer-ink); padding-top: 8px; }
+.flyer-feature h3 { margin-bottom: 2px; font-size: 18px; line-height: 1.3; }
+
+/* Flyer 2: Know before you submit */
+.flyer-score { --flyer-ink: #2b1233; --flyer-hero: #ffa585; --flyer-accent: #4d1f5c; }
+.flyer-score .flyer-hero { height: 580px; padding-bottom: 0; text-align: center; }
+.flyer-score h1 { margin-top: 20px; font-size: 100px; line-height: 0.96; letter-spacing: -2.5px; }
+.flyer-dial { position: absolute; left: 88px; bottom: 0; }
+.flyer-score .flyer-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; align-items: center; padding: 20px 56px; }
+.flyer-intro { display: flex; flex-direction: column; gap: 16px; }
+.flyer-intro p { line-height: 1.45; }
+.flyer .flyer-lead { font-size: 21px; line-height: 1.4; }
+.flyer-steps { display: flex; flex-direction: column; gap: 10px; }
+.flyer-step { border-top: 2px solid var(--flyer-ink); padding-top: 8px; }
+.flyer-step h2 { font-size: 18px; line-height: 1.3; }
+.flyer-score .flyer-footer { gap: 12px; padding: 22px 56px 24px; color: #fff; }
+
+/* Flyer 3: Search, verify, fix, submit */
+.flyer-screens { background: var(--flyer-hero); }
+.flyer-screens .flyer-hero { padding: 36px 56px 0; }
+.flyer-screens h1 { margin-top: 16px; font-size: 84px; line-height: 0.96; letter-spacing: -2px; }
+.flyer-screens .flyer-hero p { margin-top: 18px; font-size: 18px; }
+.flyer-screens .flyer-body { display: flex; flex-direction: column; justify-content: center; padding: 0 56px; }
+.flyer-screen-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
+.flyer-screen-grid h2 { margin-top: 10px; font-family: var(--flyer-display); font-size: 20px; line-height: 1.25; }
+.flyer-screen { height: 92px; padding: 10px 14px; background: #fff; border-radius: 8px; font-size: 14px; line-height: 1.3; }
+.flyer-row { height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.flyer-row + .flyer-row { border-top: 1px solid var(--flyer-rule); }
+.flyer-search { height: 34px; margin-bottom: 2px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 2px solid var(--flyer-ink); border-radius: 6px; }
+.flyer-match { padding: 1px 6px; background: var(--flyer-accent); font-weight: 600; }
+.flyer-status { padding: 2px 10px; border: 0; border-radius: 11px; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.flyer-status-done { background: var(--flyer-ink); color: #fff; }
+.flyer-status-attention { background: var(--flyer-accent); color: var(--flyer-ink); }
+.flyer-status-progress { background: #dcecf8; color: var(--flyer-ink); }
+.flyer-scale { height: 72px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.flyer-scale-bar { position: relative; height: 16px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.flyer-scale-bar i:nth-child(1) { background: #dcecf8; }
+.flyer-scale-bar i:nth-child(2) { background: #9fd0f5; }
+.flyer-scale-bar i:nth-child(3) { background: #5b9bd0; }
+.flyer-scale-bar i:nth-child(4) { background: #2c659c; }
+.flyer-scale-bar i:nth-child(5) { background: #10223a; }
+.flyer-scale-bar b { position: absolute; left: 72%; top: -6px; width: 8px; height: 28px; border: 2px solid var(--flyer-ink); border-radius: 4px; background: var(--flyer-accent); }
+.flyer-scale-labels { display: flex; justify-content: space-between; }
+.flyer-screens .flyer-footer { gap: 10px; padding: 18px 56px 22px; }
+.flyer-screens .flyer-contact { line-height: 1.45; }
+.flyer-screens .flyer-disclaimer { line-height: 1.4; }
+
+@media print {
+  @page { size: letter; margin: 0; }
+  .flyers { display: block; padding: 0; }
+  .flyer { break-inside: avoid; }
+  .flyer + .flyer { break-before: page; }
+}
